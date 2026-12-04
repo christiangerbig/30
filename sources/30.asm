@@ -2616,7 +2616,7 @@ set_vector_balls
 	lea	mvb_image_mask,a7
 	MOVEF.W mvb_balls_number-1,d7
 set_vector_balls_loop
-	move.w	(a0)+,d0		; xyz starts
+	move.w	(a0)+,d0		; xyz index
 	moveq	#0,d5
 	movem.w (a1,d0.w*2),d0-d2	; x,y,z
 	cmp.w	a2,d2			; 1st z plane ?
@@ -3484,9 +3484,9 @@ sine_table
 
 	INCLUDE "music-tracker/pt-temp-channel-data-tables.i"
 
-	INCLUDE "music-tracker/pt-sample-starts-table.i"
+	INCLUDE "music-tracker/pt-sample-index-table.i"
 
-	INCLUDE "music-tracker/pt-finetune-starts-table.i"
+	INCLUDE "music-tracker/pt-finetune-index-table.i"
 
 
 ; Horiz-Scrolltext 

@@ -1,3 +1,2 @@
-
-		dc.l	color00_bits,$00cba55a,$00c48c46,$00bd7232
-		dc.l	$00b5581e,$00ae3f0a,$00a72500,$009f0b00
+	DC.L color00_bits,$00cba55a,$00c48c46,$00bd7232
+	DC.L $00b5581e,$00ae3f0a,$00a72500,$009f0b00

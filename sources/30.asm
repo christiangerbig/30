@@ -1260,11 +1260,11 @@ init_main_variables
 ; Bar-Fader-In 
 	move.w	d1,bfi_rgb8_active(a3)
 	MOVEF.W sine_table_length/4,d2
-	move.w	d2,bfi_rgb8_fader_angle(a3) ; 90ï¿½
+	move.w	d2,bfi_rgb8_fader_angle(a3) ; 90°
 
 ; Bar-Fader-Out 
 	move.w	d1,bfo_rgb8_active(a3)
-	move.w	d2,bfo_rgb8_fader_angle(a3) ; 90ï¿½
+	move.w	d2,bfo_rgb8_fader_angle(a3) ; 90
 
 ; Image-Fader 
 	move.w	d0,if_rgb8_colors_counter(a3)
@@ -1272,22 +1272,22 @@ init_main_variables
 
 ; Image-Fader-In 
 	move.w	d1,ifi_rgb8_active(a3)
-	move.w	d2,ifi_rgb8_fader_angle(a3) ; 90ï¿½
+	move.w	d2,ifi_rgb8_fader_angle(a3) ; 90°
 
 ; Image-Fader-Out 
 	move.w	d1,ifo_rgb8_active(a3)
-	move.w	d2,ifo_rgb8_fader_angle(a3) ; 90ï¿½
+	move.w	d2,ifo_rgb8_fader_angle(a3) ; 90°
 
 ; Chessboard-Fader 
 	move.w	d0,cbf_rgb8_colors_counter(a3)
 
 ; Chessboard-Fader-In 
 	move.w	d1,cbfi_rgb8_active(a3)
-	move.w	d2,cbfi_rgb8_fader_angle(a3) ; 90ï¿½
+	move.w	d2,cbfi_rgb8_fader_angle(a3) ; 90°
 
 ; Chessboard-Fader-Out 
 	move.w	d1,cbfo_rgb8_active(a3)
-	move.w	d2,cbfo_rgb8_fader_angle(a3) ; 90ï¿½
+	move.w	d2,cbfo_rgb8_fader_angle(a3) ; 90°
 
 ; Sprite-Fader 
 	move.w	d0,sprf_rgb8_colors_counter(a3)
@@ -1296,11 +1296,11 @@ init_main_variables
 ; Sprite-Fader-In 
 	move.w	d1,sprfi_rgb8_active(a3)
 	MOVEF.W sine_table_length/4,d2
-	move.w	d2,sprfi_rgb8_fader_angle(a3) ; 90ï¿½
+	move.w	d2,sprfi_rgb8_fader_angle(a3) ; 90°
 
 ; Sprite-Fader-Out 
 	move.w	d1,sprfo_rgb8_active(a3)
-	move.w	d2,sprfo_rgb8_fader_angle(a3) ; 90ï¿½
+	move.w	d2,sprfo_rgb8_fader_angle(a3) ; 90°
 
 ; Fade-Balls 
 	move.w	#$8888,fb_mask(a3)
@@ -1324,7 +1324,7 @@ init_main_variables
 		move.w	#cfc_rgb8_colors_number*3,cfc_rgb8_colors_counter(a3)
 		move.w	d1,cfc_rgb8_copy_colors_active(a3)
 	ENDC
-	move.w	d2,cfc_rgb8_fader_angle(a3) ; 90ï¿½
+	move.w	d2,cfc_rgb8_fader_angle(a3) ; 90°
 	move.w	d1,cfc_rgb8_fader_counter(a3)
 	move.w	d0,cfc_rgb8_color_table_start(a3)
 
@@ -2748,9 +2748,9 @@ rgb8_bar_fader_in
 	move.w	bfi_rgb8_fader_angle(a3),d2
 	move.w	d2,d0
 	ADDF.W	bfi_rgb8_fader_angle_speed,d0
-	cmp.w	#sine_table_length/2,d0	; 180ï¿½ ?
+	cmp.w	#sine_table_length/2,d0	; overflow ?
 	ble.s	rgb8_bar_fader_in_skip
-	MOVEF.W sine_table_length/2,d0
+	MOVEF.W sine_table_length/2,d0	; reset angle
 rgb8_bar_fader_in_skip
 	move.w	d0,bfi_rgb8_fader_angle(a3) 
 	MOVEF.W bf_rgb8_colors_number*3,d6 ; RGB counter
@@ -2761,15 +2761,9 @@ rgb8_bar_fader_in_skip
 	ADDF.W	bfi_rgb8_fader_center,d0
 	lea	bvm_rgb8_color_table+(bf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	bfi_rgb8_color_table+(bf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0			
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W bf_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,bf_rgb8_colors_counter(a3)
+	bsr	if_rgb8_fader
+	move.w	d0,bf_rgb8_colors_counter(a3)
 	bne.s	rgb8_bar_fader_in_quit
 	move.w	#FALSE,bfi_rgb8_active(a3)
 rgb8_bar_fader_in_quit
@@ -2798,15 +2792,9 @@ rgb8_bar_fader_out_skip
 	ADDF.W	bfo_rgb8_fader_center,d0
 	lea	bvm_rgb8_color_table+(bf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	bfo_rgb8_color_table+(bf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W bf_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,bf_rgb8_colors_counter(a3)
+	bsr	if_rgb8_fader
+	move.w	d0,bf_rgb8_colors_counter(a3)
 	bne.s	rgb8_bar_fader_out_quit
 	move.w	#FALSE,bfo_rgb8_active(a3)
 rgb8_bar_fader_out_quit
@@ -2839,15 +2827,9 @@ rgb8_image_fader_in_skip
 	ADDF.W	ifi_rgb8_fader_center,d0
 	lea	vp2_pf1_rgb8_color_table+(if_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	ifi_rgb8_color_table+(if_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W if_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,if_rgb8_colors_counter(a3)
+	bsr	if_rgb8_fader
+	move.w	d0,if_rgb8_colors_counter(a3)
 	bne.s	rgb8_image_fader_in_quit
 	move.w	#FALSE,ifi_rgb8_active(a3)
 rgb8_image_fader_in_quit
@@ -2877,15 +2859,9 @@ rgb8_image_fader_out_skip
 	ADDF.W	ifo_rgb8_fader_center,d0
 	lea	vp2_pf1_rgb8_color_table+(if_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	ifo_rgb8_color_table+(if_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W if_rgb8_colors_number-1,d7
-	bsr.s	if_rgb8_fader_loop
-	move.w	d6,if_rgb8_colors_counter(a3)
+	bsr.s	if_rgb8_fader
+	move.w	d0,if_rgb8_colors_counter(a3)
 	bne.s	rgb8_image_fader_out_quit
 	move.w	#FALSE,ifo_rgb8_active(a3)
 rgb8_image_fader_out_quit
@@ -2921,15 +2897,9 @@ rgb8_chessboard_fader_in_skip
 	move.l	extra_memory(a3),a0
 	ADDF.L	em_rgb8_color_table+(cbf_rgb8_color_table_offset*LONGWORD_SIZE),a0 ; colors buffer
 	lea	cbfi_rgb8_color_table+(cbf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W cbf_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,cbf_rgb8_colors_counter(a3)
+	bsr	if_rgb8_fader
+	move.w	d0,cbf_rgb8_colors_counter(a3)
 	bne.s	rgb8_chessboard_fader_in_quit
 	move.w	#FALSE,cbfi_rgb8_active(a3)
 rgb8_chessboard_fader_in_quit
@@ -2959,15 +2929,9 @@ rgb8_chessboard_fader_out_skip
 	move.l	extra_memory(a3),a0
 	ADDF.L	em_rgb8_color_table+(cbf_rgb8_color_table_offset*LONGWORD_SIZE),a0 ; colors buffer
 	lea	cbfo_rgb8_color_table+(cbf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W cbf_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,cbf_rgb8_colors_counter(a3)
+	bsr	if_rgb8_fader
+	move.w	d0,cbf_rgb8_colors_counter(a3)
 	bne.s	rgb8_chessboard_fader_out_quit
 	move.w	#FALSE,cbfo_rgb8_active(a3)
 rgb8_chessboard_fader_out_quit
@@ -2996,15 +2960,9 @@ rgb8_sprite_fader_in_skip
 	ADDF.W	sprfi_rgb8_fader_center,d0
 	lea	spr_rgb8_color_table+(sprf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	sprfi_rgb8_color_table+(sprf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W sprf_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,sprf_rgb8_colors_counter(a3)
+	bsr	if_rgb8_fader
+	move.w	d0,sprf_rgb8_colors_counter(a3)
 	bne.s	rgb8_sprite_fader_in_quit
 	move.w	#FALSE,sprfi_rgb8_active(a3)
 rgb8_sprite_fader_in_quit
@@ -3033,15 +2991,9 @@ rgb8_sprite_fader_out_skip
 	ADDF.W	sprfo_rgb8_fader_center,d0
 	lea	spr_rgb8_color_table+(sprf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	sprfo_rgb8_color_table+(sprf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W sprf_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,sprf_rgb8_colors_counter(a3)
+	bsr	if_rgb8_fader
+	move.w	d0,sprf_rgb8_colors_counter(a3)
 	bne.s	rgb8_sprite_fader_out_quit
 	move.w	#FALSE,sprfo_rgb8_active(a3)
 rgb8_sprite_fader_out_quit
@@ -3105,9 +3057,9 @@ rgb8_colors_fader_cross
 	move.w	cfc_rgb8_fader_angle(a3),d2
 	move.w	d2,d0
 	ADDF.W	cfc_rgb8_fader_angle_speed,d0
-	cmp.w	#sine_table_length/2,d0	; 180ï¿½ ?
+	cmp.w	#sine_table_length/2,d0	; overflow ?
 	ble.s	rgb8_colors_fader_cross_skip
-	MOVEF.W sine_table_length/2,d0
+	MOVEF.W sine_table_length/2,d0	; reset angle
 rgb8_colors_fader_cross_skip
 	move.w	d0,cfc_rgb8_fader_angle(a3) 
 	MOVEF.W cfc_rgb8_colors_number*3,d6 ; RGB counter
@@ -3121,15 +3073,9 @@ rgb8_colors_fader_cross_skip
 	move.w	cfc_rgb8_color_table_start(a3),d1
 	MULUF.W 4,d1
 	lea	(a1,d1.w*8),a1
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W cfc_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,cfc_rgb8_colors_counter(a3)
+	bsr	if_rgb8_fader
+	move.w	d0,cfc_rgb8_colors_counter(a3)
 	bne.s	rgb8_colors_fader_cross_quit
 	move.w	#FALSE,cfc_rgb8_active(a3)
 rgb8_colors_fader_cross_quit
@@ -3195,7 +3141,7 @@ cfc_rgb8_copy_color_table_loop
 cfc_rgb8_copy_color_table_skip
 	ENDC
 	dbf	d7,cfc_rgb8_copy_color_table_loop
-	tst.w	cfc_rgb8_colors_counter(a3) ; fading finished ?
+	tst.w	cfc_rgb8_colors_counter(a3) ; fader finished ?
 	bne.s	cfc_rgb8_copy_color_table_quit
 	move.w	#FALSE,cfc_rgb8_copy_colors_active(a3)
 	move.w	#cfc_rgb8_fader_delay,cfc_rgb8_fader_counter(a3)
@@ -3220,7 +3166,7 @@ control_counters
 	moveq	#TRUE,d0
 	move.w	d0,cfc_rgb8_copy_colors_active(a3)
 	move.w	d0,cfc_rgb8_active(a3)
-	move.w	#sine_table_length/4,cfc_rgb8_fader_angle(a3) ; 90ï¿½
+	move.w	#sine_table_length/4,cfc_rgb8_fader_angle(a3) ; 90°
 control_counters_skip
 	move.w	d1,cfc_rgb8_fader_counter(a3)
 control_counters_quit

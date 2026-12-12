@@ -1714,10 +1714,10 @@ cl2_vp1_init_start_display
 	CNOP 0,4
 cl2_vp1_init_color_gradient
 	move.l	#(((cl2_vstart1<<24)|(((cl2_hstart1/4)*2)<<16))|$10000)|$fffe,d0 ; CWAIT
-	move.l	#(BPLCON3<<16)|vp1_bplcon3_bits3,d1 ; color high
+	move.l	#(BPLCON3<<16)|vp1_bplcon3_bits3,d1 ; colour high
 	move.l	#(COLOR29<<16)|color00_high_bits,d2
 	move.l	#(COLOR30<<16)|color00_high_bits,d3
-	move.l	#(BPLCON3<<16)|vp1_bplcon3_bits4,d4 ; color low
+	move.l	#(BPLCON3<<16)|vp1_bplcon3_bits4,d4 ; colour low
 	move.l	#(COLOR29<<16)|color00_low_bits,d5
 	move.l	#1<<24,d6		; next line
 	move.l	#(COLOR30<<16)|color00_low_bits,a1
@@ -1725,10 +1725,10 @@ cl2_vp1_init_color_gradient
 	MOVEF.W vp1_visible_lines_number-1,d7
 cl2_vp1_init_color_gradient_loop
 	move.l	d0,(a0)+		; CWAIT
-	move.l	d1,(a0)+		; BPLCON3 color high
+	move.l	d1,(a0)+		; BPLCON3 colour high
 	move.l	d2,(a0)+		; COLOR29
 	move.l	d3,(a0)+		; COLOR30
-	move.l	d4,(a0)+		; BPLCON3 color low
+	move.l	d4,(a0)+		; BPLCON3 colour low
 	move.l	d5,(a0)+		; COLOR39
 	move.l	a1,(a0)+		; COLOR30
 	add.l	d6,d0			; next line
@@ -1783,10 +1783,10 @@ cl2_vp3_init_plane_pointers
 	CNOP 0,4
 cl2_vp3_init_color_gradient
 	move.l	#(((cl2_vstart2<<24)|(((cl2_hstart2/4)*2)<<16))|$10000)|$fffe,d0 ; CWAIT
-	move.l	#(BPLCON3<<16)|vp3_bplcon3_bits3,d1 ; color high
+	move.l	#(BPLCON3<<16)|vp3_bplcon3_bits3,d1 ; colour high
 	move.l	#(COLOR25<<16)|color00_high_bits,d2
 	move.l	#(COLOR26<<16)|color00_high_bits,d3
-	move.l	#(BPLCON3<<16)|vp3_bplcon3_bits4,d4 ; color low
+	move.l	#(BPLCON3<<16)|vp3_bplcon3_bits4,d4 ; colour low
 	move.l	#(((CL_Y_WRAPPING<<24)|(((cl2_hstart2/4)*2)<<16))|$10000)|$fffe,d5 ; CWAIT
 	move.l	#1<<24,d6		; next line
 	move.l	#(COLOR25<<16)|color00_low_bits,a1
@@ -1794,10 +1794,10 @@ cl2_vp3_init_color_gradient
 	moveq	#vp3_visible_lines_number-1,d7
 cl2_vp3_init_color_gradient_loop
 	move.l	d0,(a0)+		; CWAIT
-	move.l	d1,(a0)+		; BPLCON3 color high
+	move.l	d1,(a0)+		; BPLCON3 colour high
 	move.l	d2,(a0)+		; COLOR25
 	move.l	d3,(a0)+		; COLOR26
-	move.l	d4,(a0)+		; BPLCON3 color low
+	move.l	d4,(a0)+		; BPLCON3 colour low
 	move.l	a1,(a0)+		; COLOR25
 	move.l	a2,(a0)+		; COLOR26
 	COP_MOVEQ 0,NOOP
@@ -1839,9 +1839,9 @@ cl2_vp1_set_fill_gradient_loop
 	move.l	(a0)+,d0
 	move.l	d0,d2
 	RGB8_TO_RGB4_HIGH d0,d1,d3
-	move.w	d0,(a1)			; color high
+	move.w	d0,(a1)			; colour high
 	RGB8_TO_RGB4_LOW d2,d1,d3
-	move.w	d2,cl2_ext2_COLOR29_low8-cl2_ext2_COLOR29_high8(a1) ; color low
+	move.w	d2,cl2_ext2_COLOR29_low8-cl2_ext2_COLOR29_high8(a1) ; colour low
 	add.l	a2,a1
 	dbf	d7,cl2_vp1_set_fill_gradient_loop
 	rts
@@ -1858,9 +1858,9 @@ cl2_vp1_set_outline_gradient_loop
 	move.l	(a0)+,d0
 	move.l	d0,d2
 	RGB8_TO_RGB4_HIGH d0,d1,d3
-	move.w	d0,(a1)			; color high
+	move.w	d0,(a1)			; colour high
 	RGB8_TO_RGB4_LOW d2,d1,d3
-	move.w	d2,cl2_ext2_COLOR30_low8-cl2_ext2_COLOR30_high8(a1) ; color low
+	move.w	d2,cl2_ext2_COLOR30_low8-cl2_ext2_COLOR30_high8(a1) ; colour low
 	add.l	a2,a1
 	dbf	d7,cl2_vp1_set_outline_gradient_loop
 	rts
@@ -2723,17 +2723,17 @@ cb_move_chessboard_loop
 	move.l	(a1,d0.w*4),d0		; RGB8
 	move.l	d0,d2	
 	RGB8_TO_RGB4_HIGH d0,d1,d3
-	move.w	d0,(a2)			; color high
+	move.w	d0,(a2)			; colour high
 	RGB8_TO_RGB4_LOW d2,d1,d3
-	move.w	d2,cl2_ext5_COLOR25_low8-cl2_ext5_COLOR25_high8(a2) ; color low
+	move.w	d2,cl2_ext5_COLOR25_low8-cl2_ext5_COLOR25_high8(a2) ; colour low
 	add.l	a4,a2			; next rasterline
 	move.w	(a0)+,d0		; color offset
 	move.l	(a1,d0.w*4),d0		; RGB8
 	move.l	d0,d2	
 	RGB8_TO_RGB4_HIGH d0,d1,d3
-	move.w	d0,(cl2_ext5_COLOR26_high8-cl2_ext5_COLOR25_high8)-cl2_extension5_size(a2) ; color high
+	move.w	d0,(cl2_ext5_COLOR26_high8-cl2_ext5_COLOR25_high8)-cl2_extension5_size(a2) ; colour high
 	RGB8_TO_RGB4_LOW d2,d1,d3
-	move.w	d2,(cl2_ext5_COLOR26_low8-cl2_ext5_COLOR25_high8)-cl2_extension5_size(a2) ; color low
+	move.w	d2,(cl2_ext5_COLOR26_low8-cl2_ext5_COLOR25_high8)-cl2_extension5_size(a2) ; colour low
 	addq.w	#QUADWORD_SIZE,a1	; next entry
 	dbf	d7,cb_move_chessboard_loop
 	move.l	(a7)+,a4
@@ -3110,22 +3110,22 @@ cfc_rgb8_copy_color_table_loop
 	move.l	(a0)+,d0		; RGB8
 	move.l	d0,d2	
 	RGB8_TO_RGB4_HIGH d0,d1,d3
-	move.w	d0,(a1)			; color high
+	move.w	d0,(a1)			; colour high
 	IFNE cl1_size1
-		move.w	d0,(a2)		; color high
+		move.w	d0,(a2)		; colour high
 	ENDC
 	IFNE cl1_size2
-		move.w	d0,(a4)		; color high
+		move.w	d0,(a4)		; colour high
 	ENDC
 	RGB8_TO_RGB4_LOW d2,d1,d3
-	move.w	d2,cl1_COLOR00_low1-cl1_COLOR00_high1(a1) ; color low
+	move.w	d2,cl1_COLOR00_low1-cl1_COLOR00_high1(a1) ; colour low
 	addq.w	#LONGWORD_SIZE,a1	; next color register
 	IFNE cl1_size1
-		move.w	d2,cl1_COLOR00_low1-cl1_COLOR00_high1(a2) ; color low
+		move.w	d2,cl1_COLOR00_low1-cl1_COLOR00_high1(a2) ; colour low
 		addq.w	#LONGWORD_SIZE,a2 ; next color register
 	ENDC
 	IFNE cl1_size2
-		move.w	d2,cl1_COLOR00_low1-cl1_COLOR00_high1(a4) ; color low
+		move.w	d2,cl1_COLOR00_low1-cl1_COLOR00_high1(a4) ; colour low
 		addq.w	#LONGWORD_SIZE,a4 ; next color register
 	ENDC
 	IFGT cfc_rgb8_colors_number-32
